@@ -48,7 +48,7 @@ svg text{font-family:system-ui,"PingFang SC",sans-serif}
 </style>
 </head>
 <body>
-<h1>《算你狠》完整设计稿 v1.5 · 霓虹世界观</h1>
+<h1>《算你狠》完整设计稿 v1.6 · 霓虹世界观</h1>
 <div class="sub">设计要点：霓虹粒子/无四肢/无网格/圆滑S路径/大关制3关/首页堆叠卡片保留第N关标签/暂停右上/按钮区两钮/告警光效非蒙版/画面文字极少/打击物理特效。<b>战斗屏为 Canvas 实时物理演算</b>，首页卡片可滑可点。</div>
 <div class="toc">屏索引：
 <a href="#s1">01 首页</a><a href="#s2">02 加载</a><a href="#s3">03 战斗·实时</a><a href="#s4">04 拖拽落位</a><a href="#s5">05 长按丢弃</a><a href="#s6">06 强化告警</a><a href="#s7">07 濒危告警</a><a href="#s8">08 持符登场</a><a href="#s9">09 塔被啃毁</a><a href="#s10">10 暂停</a><a href="#s11">11 失败结算</a><a href="#s12">12 胜利结算</a><a href="#s13">13 废墟选卡</a><a href="#s14">14 帽后救济</a><a href="#s15">15 新手引导</a><a href="#s16">16 充能尽📺态</a>
@@ -325,25 +325,19 @@ function place(el){const s=slots[el.id];if(s){s.replaceWith(el);}else{host.appen
 const d=document.createElement('div');d.className='screen';d.id='s1';
 d.innerHTML=`<div class="phone" id="homePhone">
 <svg viewBox="0 0 390 800" width="390" height="800" style="position:absolute;left:0;top:0">${bg(7)}
-${digit('2',120,100,50,'#FFF6D8',{float:'f1'})}${digit('+',185,100,30,'#FFD866',{float:'f2'})}${digit('2',250,100,50,'#FFF6D8',{float:'f2'})}
+
 <circle class="pp" cx="70" cy="300" r="2" fill="#FFD866"/><circle class="pp" cx="330" cy="270" r="2.5" fill="#7DF9FF" style="animation-delay:.4s"/><circle class="pp" cx="50" cy="520" r="2" fill="#B44DFF" style="animation-delay:.9s"/><circle class="pp" cx="350" cy="500" r="2" fill="#FFD866" style="animation-delay:1.2s"/>
 <defs>
 <filter id="logoG" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<g class="lgc" style="animation-delay:0s">
-<path d="M141 350 176 351 162 492 207 545 315 551 266 623 189 614 149 540 66 585 172 781 255 736 244 715 441 739 452 645 371 635 397 597 331 552 706 574 756 524 737 221 692 177 300 163 362 131 354 115H629L632 169L726 164L723 115H854V21H718L716 -33L621 -28L623 21H306L265 -61L181 -19L201 21H107V115H249L273 162L241 161L192 204L185 270L144 269ZM482 587 496 762 590 755 588 734 816 761 827 667 779 661 821 616 751 552 663 648 580 639 576 580ZM262 446 635 460 639 379 270 365 271 353 622 362 625 281 279 272 281 257 646 270 659 476 261 454Z" fill="#FFF6D8" transform="translate(89.4061757719715,181.94299287410928) scale(0.0665083135391924,-0.0665083135391924)" filter="url(#logoG)"/>
-<circle cx="110.48" cy="121.03999999999999" r="3.36" fill="#FFF6D8"/><circle cx="129.52" cy="121.03999999999999" r="3.36" fill="#FFF6D8"/>
-</g>
-<g class="lgc" style="animation-delay:0.35s">
-<path d="M757 448 777 571 359 560 318 631 403 771 484 723 443 656 831 666 878 613 851 433ZM28 481 238 765 314 709 193 546 251 543 224 -37 129 -34 154 493 104 425ZM406 36 562 98 524 483 618 491 659 71 629 23 441 -52ZM251 146 416 380 492 326 327 93ZM677 298 757 348 892 130 811 80Z" fill="#FFD866" transform="translate(163.69987849331713,182.46172539489672) scale(0.06804374240583232,-0.06804374240583232)" filter="url(#logoG)"/>
-<circle cx="185.48" cy="121.03999999999999" r="3.36" fill="#FFF6D8"/><circle cx="204.52" cy="121.03999999999999" r="3.36" fill="#FFF6D8"/>
-</g>
-<g class="lgc" style="animation-delay:0.7s">
-<path d="M390 7 361 690 406 740 822 753 870 695 791 366 740 330 494 351 501 446 707 428 762 656 457 646 460 581 694 602 702 508 464 486 482 76 586 115 620 26 454 -35ZM61 231 223 383 219 475 180 516 114 451 47 518 115 586 46 661 115 726 183 653 276 746 344 678 248 583 301 527 314 497 330 145 319 112 197 -32 125 30 234 158 229 258 126 162ZM551 228 620 295 701 211 812 288 867 211 767 142 874 32 806 -34Z" fill="#FFF6D8" transform="translate(237.30964467005077,183.51269035532994) scale(0.07106598984771574,-0.07106598984771574)" filter="url(#logoG)"/>
-<circle cx="260.48" cy="121.03999999999999" r="3.36" fill="#FFF6D8"/><circle cx="279.52" cy="121.03999999999999" r="3.36" fill="#FFF6D8"/>
-</g>
-<path d="M 96 196 Q 195 204 294 196" stroke="#FFD866" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.9"/>
-<circle cx="294" cy="196" r="3" fill="#FFD866"/><circle cx="96" cy="196" r="2" fill="#FFD866"/>
+<g transform="translate(0,-28)"><g class="lgc" style="animation-delay:0s">
+<path d="M141 350 176 351 162 492 207 545 315 551 266 623 189 614 149 540 66 585 172 781 255 736 244 715 441 739 452 645 371 635 397 597 331 552 706 574 756 524 737 221 692 177 300 163 362 131 354 115H629L632 169L726 164L723 115H854V21H718L716 -33L621 -28L623 21H306L265 -61L181 -19L201 21H107V115H249L273 162L241 161L192 204L185 270L144 269ZM482 587 496 762 590 755 588 734 816 761 827 667 779 661 821 616 751 552 663 648 580 639 576 580ZM262 446 635 460 639 379 270 365 271 353 622 362 625 281 279 272 281 257 646 270 659 476 261 454Z" fill="#FFF6D8" transform="translate(89.4061757719715,181.94299287410928) scale(0.0665083135391924,-0.0665083135391924)" filter="url(#logoG)"/></g></g>
+<g transform="translate(0,-28)"><g class="lgc" style="animation-delay:0.35s">
+<path d="M757 448 777 571 359 560 318 631 403 771 484 723 443 656 831 666 878 613 851 433ZM28 481 238 765 314 709 193 546 251 543 224 -37 129 -34 154 493 104 425ZM406 36 562 98 524 483 618 491 659 71 629 23 441 -52ZM251 146 416 380 492 326 327 93ZM677 298 757 348 892 130 811 80Z" fill="#FFD866" transform="translate(163.69987849331713,182.46172539489672) scale(0.06804374240583232,-0.06804374240583232)" filter="url(#logoG)"/></g></g>
+<g transform="translate(0,-28)"><g class="lgc" style="animation-delay:0.7s">
+<path d="M390 7 361 690 406 740 822 753 870 695 791 366 740 330 494 351 501 446 707 428 762 656 457 646 460 581 694 602 702 508 464 486 482 76 586 115 620 26 454 -35ZM61 231 223 383 219 475 180 516 114 451 47 518 115 586 46 661 115 726 183 653 276 746 344 678 248 583 301 527 314 497 330 145 319 112 197 -32 125 30 234 158 229 258 126 162ZM551 228 620 295 701 211 812 288 867 211 767 142 874 32 806 -34Z" fill="#FFF6D8" transform="translate(237.30964467005077,183.51269035532994) scale(0.07106598984771574,-0.07106598984771574)" filter="url(#logoG)"/></g></g>
+<path d="M 96 168 Q 195 176 294 168" stroke="#FFD866" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.9"/>
+<circle cx="294" cy="168" r="3" fill="#FFD866"/><circle cx="96" cy="168" r="2" fill="#FFD866"/>
 <text x="195" y="216" font-size="10" fill="#5A6B8F" text-anchor="middle" dominant-baseline="middle" font-weight="400">数 字 活 过 来 的 塔 防</text>
 ${T(195,700,'左右滑动 / 点侧卡切换 · 点中央卡开战',11,'#3A4A6B')}
 <circle cx="60" cy="750" r="18" fill="#0B1026" stroke="#2A5F9E" stroke-width="1.5"/><path d="M53 750 h5 l6 -5 v10 l-6 -5 h-5 z" fill="#7DB8E8"/>
