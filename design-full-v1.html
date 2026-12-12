@@ -57,10 +57,10 @@ svg text{font-family:system-ui,"PingFang SC",sans-serif}
 </style>
 </head>
 <body>
-<h1>《算你狠》完整设计稿 v1.8 · 霓虹世界观</h1>
+<h1>《算你狠》完整设计稿 v1.9 · 霓虹世界观</h1>
 <div class="sub">设计要点：霓虹粒子/无四肢/无网格/圆滑S路径/大关制3关/首页堆叠卡片保留第N关标签/暂停右上/按钮区两钮/告警光效非蒙版/画面文字极少/打击物理特效。<b>战斗屏为 Canvas 实时物理演算</b>，首页卡片可滑可点。</div>
 <div class="toc">屏索引：
-<a href="#s1">01 首页</a><a href="#s2">02 加载</a><a href="#s3">03 战斗·实时</a><a href="#s4">04 拖拽落位</a><a href="#s5">05 长按丢弃</a><a href="#s6">06 强化告警</a><a href="#s7">07 濒危告警</a><a href="#s8">08 持符登场</a><a href="#s9">09 塔被啃毁</a><a href="#s10">10 暂停</a><a href="#s11">11 失败结算</a><a href="#s12">12 胜利结算</a><a href="#s13">13 废墟选卡</a><a href="#s14">14 帽后救济</a><a href="#s15">15 新手引导</a><a href="#s16">16 充能尽📺态</a>
+<a href="#s1">01 首页</a><a href="#s2">02 加载</a><a href="#s3">03 战斗·实时</a><a href="#s4">04 拖拽落位</a><a href="#s5">05 长按丢弃</a><a href="#s6">06 强化告警</a><a href="#s7">07 濒危告警</a><a href="#s8">08 持符登场</a><a href="#s9">09 塔被啃毁</a><a href="#s10">10 暂停</a><a href="#s11">11 失败结算</a><a href="#s12">12 胜利结算</a><a href="#s13">13 废墟选卡</a><a href="#s14">14 帽后救济</a><a href="#s15">15 新手引导</a><a href="#s16">16 充能尽📺态</a><a href="#s17">17 无限成长大数字</a>
 </div>
 <div id="screens"></div>
 <div class="note">
@@ -321,10 +321,34 @@ battleBase({tray:['2',null,null,null],charge:2,noEnemies:true})
 add('s16','16 · 充能尽📺态（广告断点）','充能0：空槽加号暗、主钮自动变"📺免费补给"、次钮变"📺+1卡"——广告在资源断点自然出现，非常驻广告墙。',
 battleBase({charge:0,video:true,tray:['2','+3','×2',null],waiting:true}));
 
+// 17 big-number unlimited growth states
+add('s17','17 · 无限成长大数字三态','256帽废后塔值可无限涨。字号帽84px+宽帽2.2格：1024/4096全值压扁（squeeze 0.86/0.80）；≥6位缩写1.05M+量级上标，点按浮全值（临时overlay）；弹道全值但弹体独立尺寸帽。任何值不遮棋盘（V3）。',
+bg(42)+T(24,28,'第 3 关',13,'#5A6B8F','start',600)
++`<path d="${SD}" stroke="#0E1B33" stroke-width="56" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${SD}" stroke="#123055" stroke-width="50" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
++(()=>{let s='';
+// 1024 squeezed 0.86
+s+=`<g transform="translate(120,220) scale(0.86,1)">${digit('1024',0,0,58,'#FFF6D8',{})}</g>`;
+s+=T(120,275,'1024 · 压扁0.86',10,'#5A6B8F');
+// 4096 squeezed 0.80
+s+=`<g transform="translate(280,340) scale(0.80,1)">${digit('4096',0,0,62,'#FFF6D8',{})}</g>`;
+s+=T(280,395,'4096 · 压扁0.80',10,'#5A6B8F');
+// 1.05M abbrev + superscript
+s+=digit('1.05',130,470,52,'#FFF6D8',{});
+s+=T(196,448,'M',22,'#FFD866','middle',800);
+s+=T(130,522,'1048576 · 缩写+上标',10,'#5A6B8F');
+// tap-full overlay bubble (right, clear of abbrev)
+s+=R(232,430,142,42,12,'#0B1026','#2A5F9E',1.5);
+s+=digit('1048576',303,451,14,'#CFE8FF',{});
+s+=T(303,486,'点按浮全值（临时）',9,'#3A4A6B');
+return s;})()
++R(16,594,358,84,16,'#0B1026','#2A5F9E',1.5)
++(()=>{let s='';for(let i=0;i<4;i++){const x=28+i*86;s+=R(x,604,78,64,12,'#0E1B33','#1E3A5F',1.2);}return s;})()
++T(195,720,'字号帽84px · 宽帽2.2格 · ≥6位缩写 · 弹体独立帽',10,'#3A4A6B'));
+
 // render static screens
 const host=document.getElementById('screens');
 function rowWrap(){const r=document.createElement('div');r.className='row';host.appendChild(r);return r;}
-const order=['s1','s3','s2','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13','s14','s15','s16'];
+const order=['s1','s3','s2','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13','s14','s15','s16','s17'];
 const slots={};
 order.forEach((id,i)=>{const r=Math.floor(i/2);let row=host.children[r];if(!row){row=rowWrap();}
   const ph=document.createElement('div');ph.className='screen';ph.dataset.slot=id;row.appendChild(ph);slots[id]=ph;});
