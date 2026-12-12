@@ -39,8 +39,17 @@ svg text{font-family:system-ui,"PingFang SC",sans-serif}
 .coverflow{position:absolute;left:0;top:240px;width:390px;height:400px;perspective:900px}
 .lcard{position:absolute;left:50%;top:20px;width:230px;height:340px;margin-left:-115px;border-radius:24px;transition:transform .55s cubic-bezier(.2,.8,.25,1),opacity .55s,filter .55s,box-shadow .55s;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%,rgba(255,255,255,.01));backdrop-filter:blur(6px) saturate(1.3) brightness(1.08);-webkit-backdrop-filter:blur(6px) saturate(1.3) brightness(1.08);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 18px rgba(125,249,255,.04);overflow:hidden}
 .lcard::before{content:'';position:absolute;left:-40%;top:-60%;width:70%;height:120%;background:linear-gradient(115deg,rgba(255,255,255,0),rgba(255,255,255,.12) 45%,rgba(255,255,255,0) 60%);transform:rotate(8deg);pointer-events:none}
+@keyframes liquidBorder{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes blobA{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(26px,40px) scale(1.15)}66%{transform:translate(-18px,70px) scale(.9)}}
+@keyframes blobB{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(-30px,-30px) scale(1.1)}70%{transform:translate(20px,-60px) scale(.95)}}
+.lcard .liquid{position:absolute;inset:0;overflow:hidden;border-radius:24px;pointer-events:none}
+.lcard .liquid i{position:absolute;border-radius:50%;filter:blur(26px);opacity:.5}
+.lcard .liquid i.a{width:130px;height:130px;left:-30px;top:20%;background:radial-gradient(circle,rgba(125,249,255,.55),rgba(125,249,255,0) 70%);animation:blobA 7s ease-in-out infinite}
+.lcard .liquid i.b{width:150px;height:150px;right:-40px;bottom:10%;background:radial-gradient(circle,rgba(255,216,102,.45),rgba(255,216,102,0) 70%);animation:blobB 9s ease-in-out infinite}
+.lcard .liquid i.c{width:100px;height:100px;left:30%;bottom:-30px;background:radial-gradient(circle,rgba(180,77,255,.4),rgba(180,77,255,0) 70%);animation:blobA 11s ease-in-out infinite reverse}
+.lcard::after{animation:liquidBorder 6s ease-in-out infinite;background-size:300% 300%!important}
 .lcard .frost{position:absolute;left:0;top:0;right:0;height:55%;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02));-webkit-mask:linear-gradient(180deg,#000 60%,transparent);mask:linear-gradient(180deg,#000 60%,transparent);pointer-events:none;border-radius:24px 24px 0 0}
-.lcard::after{content:'';position:absolute;inset:0;border-radius:22px;padding:1.5px;background:linear-gradient(160deg,rgba(125,249,255,.4),rgba(255,255,255,.06) 30%,rgba(255,255,255,.04) 70%,rgba(255,216,102,.3));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.lcard::after{content:'';position:absolute;inset:0;border-radius:22px;padding:1.5px;background:linear-gradient(160deg,rgba(125,249,255,.45),rgba(180,77,255,.2) 25%,rgba(255,255,255,.05) 50%,rgba(255,216,102,.35) 75%,rgba(125,249,255,.45));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .lcard svg{width:100%;height:100%}
 .dots{position:absolute;bottom:104px;width:100%;display:flex;justify-content:center;gap:8px}
 .dots i{width:7px;height:7px;border-radius:50%;background:#1E3A5F;transition:.4s}
@@ -48,7 +57,7 @@ svg text{font-family:system-ui,"PingFang SC",sans-serif}
 </style>
 </head>
 <body>
-<h1>《算你狠》完整设计稿 v1.6 · 霓虹世界观</h1>
+<h1>《算你狠》完整设计稿 v1.7 · 霓虹世界观</h1>
 <div class="sub">设计要点：霓虹粒子/无四肢/无网格/圆滑S路径/大关制3关/首页堆叠卡片保留第N关标签/暂停右上/按钮区两钮/告警光效非蒙版/画面文字极少/打击物理特效。<b>战斗屏为 Canvas 实时物理演算</b>，首页卡片可滑可点。</div>
 <div class="toc">屏索引：
 <a href="#s1">01 首页</a><a href="#s2">02 加载</a><a href="#s3">03 战斗·实时</a><a href="#s4">04 拖拽落位</a><a href="#s5">05 长按丢弃</a><a href="#s6">06 强化告警</a><a href="#s7">07 濒危告警</a><a href="#s8">08 持符登场</a><a href="#s9">09 塔被啃毁</a><a href="#s10">10 暂停</a><a href="#s11">11 失败结算</a><a href="#s12">12 胜利结算</a><a href="#s13">13 废墟选卡</a><a href="#s14">14 帽后救济</a><a href="#s15">15 新手引导</a><a href="#s16">16 充能尽📺态</a>
@@ -336,8 +345,6 @@ d.innerHTML=`<div class="phone" id="homePhone">
 <path d="M757 448 777 571 359 560 318 631 403 771 484 723 443 656 831 666 878 613 851 433ZM28 481 238 765 314 709 193 546 251 543 224 -37 129 -34 154 493 104 425ZM406 36 562 98 524 483 618 491 659 71 629 23 441 -52ZM251 146 416 380 492 326 327 93ZM677 298 757 348 892 130 811 80Z" fill="#FFD866" transform="translate(163.69987849331713,182.46172539489672) scale(0.06804374240583232,-0.06804374240583232)" filter="url(#logoG)"/></g></g>
 <g transform="translate(0,-28)"><g class="lgc" style="animation-delay:0.7s">
 <path d="M390 7 361 690 406 740 822 753 870 695 791 366 740 330 494 351 501 446 707 428 762 656 457 646 460 581 694 602 702 508 464 486 482 76 586 115 620 26 454 -35ZM61 231 223 383 219 475 180 516 114 451 47 518 115 586 46 661 115 726 183 653 276 746 344 678 248 583 301 527 314 497 330 145 319 112 197 -32 125 30 234 158 229 258 126 162ZM551 228 620 295 701 211 812 288 867 211 767 142 874 32 806 -34Z" fill="#FFF6D8" transform="translate(237.30964467005077,183.51269035532994) scale(0.07106598984771574,-0.07106598984771574)" filter="url(#logoG)"/></g></g>
-<path d="M 96 168 Q 195 176 294 168" stroke="#FFD866" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.9"/>
-<circle cx="294" cy="168" r="3" fill="#FFD866"/><circle cx="96" cy="168" r="2" fill="#FFD866"/>
 <text x="195" y="216" font-size="10" fill="#5A6B8F" text-anchor="middle" dominant-baseline="middle" font-weight="400">数 字 活 过 来 的 塔 防</text>
 ${T(195,700,'左右滑动 / 点侧卡切换 · 点中央卡开战',11,'#3A4A6B')}
 <circle cx="60" cy="750" r="18" fill="#0B1026" stroke="#2A5F9E" stroke-width="1.5"/><path d="M53 750 h5 l6 -5 v10 l-6 -5 h-5 z" fill="#7DB8E8"/>
@@ -348,7 +355,7 @@ ${T(195,700,'左右滑动 / 点侧卡切换 · 点中央卡开战',11,'#3A4A6B')
 <div style="position:absolute;left:120px;top:560px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(180,77,255,.3),rgba(180,77,255,0) 70%);filter:blur(10px)"></div>
 <div class="coverflow" id="cf"></div>
 <div class="dots" id="dots"><i></i><i class="on"></i><i></i></div>
-</div><h2>01 · 首页（堆叠卡片·可交互）</h2><p>玻璃=上半磨砂下半透：顶部55%强磨砂渐变渐隐+下半6px轻模糊近全透+细淡边（霓虹边opacity降半）+背后彩色光斑折射。标题=圆润OFL字形SVG拟人（双眼+错相弹跳）。卡面=第N关+路线+大数字+最佳记录+锁定态。</p>`;
+</div><h2>01 · 首页（堆叠卡片·可交互）</h2><p>玻璃=上磨砂下透+液态流动：卡内三团彩色液滴缓慢漂移变形（青/金/紫，blur26）+边缘渐变流动动画（6s循环），无呼吸脉冲。标题无下划线。标题=圆润OFL字形SVG拟人（双眼+错相弹跳）。卡面=第N关+路线+大数字+最佳记录+锁定态。</p>`;
 place(d);
 const cf=d.querySelector('#cf'),dots=d.querySelector('#dots').children;
 const states=['done','cur','lock'];
@@ -359,7 +366,7 @@ states.forEach((st,i)=>{
   const c=document.createElement('div');c.className='lcard';
   const col=st==='cur'?'#FFD866':(st==='done'?'#7DF9FF':'#3A4A6B');
   const n=i+1,b=G[String(n)].bb,size=84,sc=size/(b[3]-b[1]);
-  c.innerHTML=`<div class="frost"></div><svg viewBox="0 0 230 340" style="position:relative">
+  c.innerHTML=`<div class="liquid"><i class="a"></i><i class="b"></i><i class="c"></i></div><div class="frost"></div><svg viewBox="0 0 230 340" style="position:relative">
   <text x="115" y="38" font-size="15" fill="${st==='lock'?'#3A4A6B':'#EAF6FF'}" text-anchor="middle" font-weight="700" style="letter-spacing:2px">第${n}关</text>
   ${best[i]?`<text x="115" y="58" font-size="10" fill="#7DB8E8" text-anchor="middle">${best[i]}</text>`:''}
   <g opacity="${st==='lock'?0.35:1}">
@@ -382,7 +389,7 @@ function layout(){
     c.style.opacity=Math.abs(off)>1?0:(off===0?1:0.55);
     c.style.filter=off===0?'none':'brightness(0.6)';
     c.style.zIndex=off===0?10:5;
-    c.style.boxShadow=off===0?'0 0 26px rgba(255,216,102,.22), 0 0 50px rgba(125,249,255,.12), 0 18px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.25)':'0 18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12)';
+    c.style.boxShadow=off===0?'0 0 22px rgba(125,249,255,.14), 0 18px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.25)':'0 18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12)';
     c.style.borderColor=off===0?'rgba(255,216,102,.35)':'rgba(255,255,255,.12)';
   });
   [...dots].forEach((dt,i)=>dt.className=i===cur?'on':'');
