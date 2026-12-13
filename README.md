@@ -4,6 +4,6 @@
 
 - `design-full-v1.html` — 16 屏完整设计稿（战斗屏 Canvas 实时演算）
 - `fx-v6.html` — 打击特效物理演算 demo
-- `design-full-v1.jpg` — 16 屏静态长图（交互版打不开时的备选）
+- `design-full-v1.jpg` — 17 屏静态长图（交互版打不开时的备选）
 
 内部工作区为另一私有仓库，本站不与其同步任何文档。

@@ -58,7 +58,7 @@ svg text{font-family:system-ui,"PingFang SC",sans-serif}
 </head>
 <body>
 <h1>《算你狠》完整设计稿 v2.0 · 霓虹世界观</h1>
-<div class="sub">设计要点：霓虹粒子/无四肢/无网格/圆滑S路径/大关制3关/首页堆叠卡片保留第N关标签/暂停右上/按钮区两钮/告警光效非蒙版/画面文字极少/打击物理特效。<b>战斗屏为 Canvas 实时物理演算</b>，首页卡片可滑可点。</div>
+<div class="sub">设计要点：霓虹粒子/无四肢/无网格/圆滑S路径/大关制3关/首页堆叠卡片保留第N关标签/暂停右上/按钮区两钮/告警光效非蒙版/画面文字极少/打击物理特效）。<b>战斗屏为 Canvas 实时物理演算</b>，首页卡片可滑可点。</div>
 <div class="toc">屏索引：
 <a href="#s1">01 首页</a><a href="#s2">02 加载</a><a href="#s3">03 战斗·实时</a><a href="#s4">04 拖拽落位</a><a href="#s5">05 长按丢弃</a><a href="#s6">06 强化告警</a><a href="#s7">07 濒危告警</a><a href="#s8">08 持符登场</a><a href="#s9">09 塔被啃毁</a><a href="#s10">10 暂停</a><a href="#s11">11 失败结算</a><a href="#s12">12 胜利结算</a><a href="#s13">13 废墟选卡</a><a href="#s14">14 帽后救济</a><a href="#s15">15 新手引导</a><a href="#s16">16 充能尽📺态</a><a href="#s17">17 无限成长大数字</a>
 </div>
@@ -188,7 +188,7 @@ function battleBase(o={}){
   }
   // waiting card outside right entrance (tray full demo optional)
   if(o.waiting)s+=`<g class="pp" opacity="0.45"><circle cx="384" cy="${ty}" r="12" fill="none" stroke="#FFD866" stroke-width="1.2"/>${digit('+1',384,ty,12,'#FFD866',{})}</g>`;
-  // button zone: main supply + sub +1卡 (two buttons)
+  // button zone: main supply + sub +1卡
   const video=o.video;
   if(video){
     s+=`<rect x="24" y="698" width="180" height="54" rx="27" fill="#1A1408" stroke="#FFD866" stroke-width="2"/>`;
@@ -529,7 +529,7 @@ function makeBattle(canvas){
       ctx.save();const hg=ctx.createRadialGradient(x,y,0,x,y,16);
       hg.addColorStop(0,'rgba(255,255,255,.9)');hg.addColorStop(0.4,s.crit?'rgba(255,216,102,.5)':hexA(towerColor(s.v),.45));hg.addColorStop(1,hexA(towerColor(s.v),0));
       ctx.fillStyle=hg;ctx.beginPath();ctx.arc(x,y,16,0,6.29);ctx.fill();ctx.restore();
-      const sz=26+(12-26)*u;
+      const sz=26*(1+(0.55-1)*u);
       drawNum(ctx,String(s.v),x,y,sz,towerColor(s.v),s.crit?'#FFD866':towerColor(s.v));
       if(s.t>=1&&!s.done){s.done=true;const e=s.tx;
         if(enemies.includes(e)){e.hp+=s.v*(s.crit?2:1);hit(e.x,e.y,s.v*(s.crit?2:1),s.crit,towerColor(s.v));
