@@ -1,9 +1,12 @@
 # suan-design-preview
 
-《算你狠》UI 设计稿临时预览站（GitHub Pages）。仅含自包含设计演示文件，无项目内部文档。
+《算你狠》v2.2 视觉设计预览（静态 HTML，无构建步骤）。
 
-- `design-full-v1.html` — 16 屏完整设计稿（战斗屏 Canvas 实时演算）
-- `fx-v6.html` — 打击特效物理演算 demo
-- `design-full-v1.jpg` — 18 屏静态长图（交互版打不开时的备选）
+- `home-preview.html` — 手机直达选关首页；`?progress=fresh` 展示首次进入。
+- `design-full-v1.html` — v2.2 完整 18 屏，包含实时 Canvas 战斗动效；`?view=home` 也可直达首页。
+- `design-full-v1.jpg` — 从同版设计稿实际渲染生成的 18 屏静态长图。
+- `fx-v6.html` — 独立打击特效演示。
 
-内部工作区为另一私有仓库，本站不与其同步任何文档。
+第 14 屏是历史视觉示例；第 18 屏是尚未定稿的相邻大数字排版候选。
+
+字标路径来自 ZCOOL KuaiLe，数字路径衍生自 Fredoka，均为 SIL OFL 1.1；完整许可随附 `ZCOOLKuaiLe-OFL.txt` 和 `Fredoka-OFL.txt`。
