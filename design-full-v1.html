@@ -71,12 +71,13 @@ const G = {"0":{"d":"M53 96Q44 96 38 93Q31 90 27 85Q23 80 21 73Q18 67 17 61Q16 5
 
 function hexA(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
 function towerColor(v){
-  if(v<=4)return '#7DF9FF';
-  if(v<=16)return '#FFD866';
-  if(v<=64)return '#B48CFF';
-  if(v<=256)return '#7ED491';
-  if(v<=1024)return '#FF9E64';
-  if(v<=4096)return '#FF6FA5';
+  // floor-tier continuous bands (tokens v1.2.2): gap values floor to lower tier
+  if(v<8)return '#7DF9FF';
+  if(v<32)return '#FFD866';
+  if(v<128)return '#B48CFF';
+  if(v<512)return '#7ED491';
+  if(v<2048)return '#FF9E64';
+  if(v<8192)return '#FF6FA5';
   return '#FFF6D8';
 }
 const P2D={};
