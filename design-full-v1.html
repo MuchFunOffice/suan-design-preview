@@ -364,7 +364,7 @@ bg(42)+T(24,28,'第 3 关',13,'#5A6B8F','start',600)
 +(()=>{let s='';
 // bottom row four adjacent big towers, abbrev small, no overlap
 const vals=[1024,2048,4096,8192];const abbr=['1.02k','2.05k','4.10k','8.19k'];
-const comboFont=[19.5,20.2,28.0,20.2];
+const comboFont=[19.5,18.7,19.6,20.2]; // v1.6.5 orth cap70 abbrev af (A final 30-row table)
 vals.forEach((v,i)=>{const x=51+i*72;
   const txt=abbr[i];const main=txt.slice(0,-1);const suf=txt.slice(-1);
   // main run centered at x-8, superscript at right edge of main run
