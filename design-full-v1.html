@@ -57,7 +57,7 @@ svg text{font-family:system-ui,"PingFang SC",sans-serif}
 </style>
 </head>
 <body>
-<h1>《算你狠》完整设计稿 v1.9 · 霓虹世界观</h1>
+<h1>《算你狠》完整设计稿 v2.0 · 霓虹世界观</h1>
 <div class="sub">设计要点：霓虹粒子/无四肢/无网格/圆滑S路径/大关制3关/首页堆叠卡片保留第N关标签/暂停右上/按钮区两钮/告警光效非蒙版/画面文字极少/打击物理特效。<b>战斗屏为 Canvas 实时物理演算</b>，首页卡片可滑可点。</div>
 <div class="toc">屏索引：
 <a href="#s1">01 首页</a><a href="#s2">02 加载</a><a href="#s3">03 战斗·实时</a><a href="#s4">04 拖拽落位</a><a href="#s5">05 长按丢弃</a><a href="#s6">06 强化告警</a><a href="#s7">07 濒危告警</a><a href="#s8">08 持符登场</a><a href="#s9">09 塔被啃毁</a><a href="#s10">10 暂停</a><a href="#s11">11 失败结算</a><a href="#s12">12 胜利结算</a><a href="#s13">13 废墟选卡</a><a href="#s14">14 帽后救济</a><a href="#s15">15 新手引导</a><a href="#s16">16 充能尽📺态</a><a href="#s17">17 无限成长大数字</a>
@@ -68,6 +68,17 @@ svg text{font-family:system-ui,"PingFang SC",sans-serif}
 </div>
 <script>
 const G = {"0":{"d":"M53 96Q44 96 38 93Q31 90 27 85Q23 80 21 73Q18 67 17 61Q16 55 16 50Q16 45 16 39Q16 33 18 27Q20 21 23 16Q27 10 33 7Q39 4 48 4Q56 4 63 7Q69 10 73 16Q77 21 79 27Q82 33 83 39Q84 45 84 50Q84 55 84 61Q83 67 82 74Q80 80 76 85Q73 90 67 93Q61 96 53 96ZM51 73Q54 73 56 71Q58 69 59 67Q60 64 61 61Q61 58 61 55Q61 53 61 51L61 50Q60 43 59 38Q58 33 55 30Q53 27 49 27Q45 27 43 30Q40 32 40 37Q39 43 39 50Q40 57 41 62Q42 67 45 70Q48 73 51 73Z","bb":[16.0,4.0,84.0,96.0]},"1":{"d":"M63 96Q56 96 54 93Q51 91 51 84L48 40L47 41Q43 45 39 45Q36 45 31 40Q27 36 27 32Q27 27 32 23L47 8Q49 7 50 6Q50 5 52 5Q53 4 54 4Q56 4 58 4Q65 4 68 7Q70 9 71 16L74 84Q75 91 72 93Q70 96 63 96Z","bb":[27.0,4.0,74.2,96.0]},"2":{"d":"M29 96Q24 96 20 92Q17 89 17 84Q16 82 17 79Q17 77 18 75Q19 73 21 71Q24 67 28 64Q33 60 38 57Q43 54 48 51Q52 48 55 44Q58 41 58 36Q58 35 57 33Q56 31 54 29Q52 28 47 28Q45 28 43 28Q41 29 40 30Q39 32 38 34Q38 36 38 38Q38 41 38 44Q37 46 35 48Q32 49 27 49Q21 49 18 48Q16 46 15 43Q14 40 14 37Q14 32 16 26Q18 20 22 15Q26 10 32 7Q38 4 46 4Q55 4 63 9Q71 13 76 21Q81 29 81 38Q82 44 80 50Q78 55 75 59Q72 63 68 66Q65 69 61 71Q60 72 58 72H75Q78 72 80 73Q83 73 85 76Q87 78 87 84Q87 90 86 92Q84 95 81 95Q79 96 76 96Z","bb":[14.0,4.0,87.0,96.0]},"3":{"d":"M52 96Q45 96 39 94Q33 91 28 87Q23 83 20 78Q17 73 17 67Q17 65 18 63Q20 59 29 59Q33 59 34 60Q36 61 38 62Q39 64 40 67L41 68Q42 70 44 72Q47 73 51 73Q55 73 57 72Q59 71 61 70Q62 68 62 66Q62 63 60 62Q59 60 57 59Q54 59 52 59Q49 59 46 58Q43 58 41 55Q40 53 39 47Q39 42 41 39Q42 37 45 37Q48 36 51 36Q53 36 55 36Q56 36 57 35Q58 34 58 32Q58 31 57 29Q56 28 54 27Q52 26 50 26Q47 26 45 27Q43 28 42 29Q42 30 41 32Q39 37 35 38Q31 39 25 36Q19 33 19 29Q18 25 20 20Q20 20 20 20Q20 20 20 19Q21 17 23 15Q25 12 28 10Q31 7 36 6Q41 4 47 4Q55 4 62 7Q68 9 72 13Q77 17 79 22Q81 27 81 32Q82 37 80 40Q79 43 77 45Q75 47 74 48Q75 48 77 50Q78 51 80 54Q82 56 83 59Q85 62 85 66Q85 74 81 81Q77 88 70 92Q62 96 52 96Z","bb":[17.0,4.0,85.0,96.0]},"4":{"d":"M74 96Q68 96 66 94Q63 92 62 90Q62 87 62 84L61 70H29Q23 70 21 69Q18 67 17 64Q17 61 17 58Q16 57 16 56Q16 55 17 54L25 13Q26 6 29 5Q32 3 39 5Q44 6 47 9Q50 11 49 14L43 48H60L58 16Q58 13 58 10Q59 8 61 6Q64 4 70 4Q76 4 78 6Q81 8 81 11Q82 13 82 16L86 84Q86 87 85 90Q85 93 83 94Q80 96 74 96Z","bb":[16.0,4.0,86.0,96.0]},"5":{"d":"M52 96Q46 96 41 95Q36 93 33 91Q30 90 28 88L26 87Q24 85 23 83Q21 82 21 79Q21 77 22 75Q23 73 25 70Q27 68 29 67Q31 66 33 66Q35 66 37 67Q39 68 42 70L43 71Q44 71 45 72Q47 72 50 72Q52 72 54 71Q56 71 57 69Q58 67 58 65Q57 63 56 61Q55 59 53 58Q52 58 49 58Q48 58 47 58Q46 58 45 59Q44 59 44 59Q43 60 41 61Q40 62 37 62Q35 62 33 62Q31 61 29 60Q25 58 23 56Q21 54 21 52L24 16Q24 14 25 11Q25 8 28 6Q30 4 35 4L65 4Q68 4 70 5Q73 5 75 8Q77 10 77 16Q77 22 76 24Q74 27 72 27Q69 27 66 27H47L46 34Q46 34 47 34Q47 34 48 34Q48 34 48 34H49Q55 34 61 36Q66 39 71 43Q75 47 78 53Q81 58 81 64Q82 73 78 80Q74 88 67 92Q61 96 52 96Z","bb":[21.0,4.0,81.2,96.0]},"6":{"d":"M53 96Q43 96 36 92Q28 87 24 79Q19 70 19 59Q18 49 20 41Q22 32 26 26Q30 19 36 14Q42 9 49 7Q57 4 66 4Q68 4 71 5Q74 5 75 7Q77 10 78 16Q78 22 76 24Q75 27 72 27Q69 28 66 28Q61 28 57 29Q53 31 50 33Q47 35 46 38Q45 39 44 41Q45 40 47 40Q49 40 51 40Q59 40 66 43Q73 47 78 53Q82 59 83 66Q83 75 79 81Q76 88 69 92Q62 96 53 96ZM52 74Q54 74 56 73Q58 72 59 71Q59 69 59 67Q59 65 58 64Q57 62 56 62Q54 61 52 61Q49 61 47 62Q45 62 44 64Q43 65 43 67Q43 69 44 71Q45 72 47 73Q49 74 52 74Z","bb":[18.7,4.0,83.0,96.0]},"7":{"d":"M43 96Q38 96 35 95Q32 93 32 91Q31 88 31 85Q30 79 32 72Q33 66 35 60Q38 54 41 49Q44 44 46 40Q49 36 51 33Q53 30 53 28H27Q24 28 21 27Q19 27 17 24Q15 22 15 16Q14 10 16 8Q17 5 20 5Q22 4 25 4H69Q75 4 78 6Q80 8 81 10Q82 13 82 16Q82 21 80 27Q78 33 75 39Q72 45 68 51Q65 57 62 63Q59 69 57 75Q55 80 55 86Q55 89 55 91Q54 93 52 95Q49 96 43 96Z","bb":[14.7,4.0,82.0,96.0]},"8":{"d":"M53 96Q43 96 36 92Q28 88 24 81Q19 74 18 66Q18 61 19 58Q21 54 22 52Q24 49 26 48Q26 47 26 47Q26 47 26 47Q26 47 26 47Q26 46 25 45Q23 43 21 40Q19 36 19 32Q19 24 22 18Q26 11 33 8Q40 4 48 4Q56 4 63 8Q70 11 74 18Q79 24 79 32Q79 35 78 38Q77 41 76 43Q75 45 74 46Q74 47 73 47Q73 47 74 47Q74 47 73 47Q74 47 74 48Q76 49 78 52Q80 54 82 58Q83 61 83 66Q84 73 81 78Q78 84 74 88Q69 92 64 94Q58 96 53 96ZM51 74Q54 74 56 73Q58 72 59 70Q60 68 60 66Q60 64 59 62Q58 60 56 59Q53 58 50 58Q47 58 45 59Q43 60 42 62Q41 64 42 66Q42 68 43 70Q44 72 46 73Q48 74 51 74ZM50 37Q52 37 53 36Q55 36 55 35Q56 33 56 32Q56 30 55 29Q54 28 52 27Q51 26 49 26Q47 26 45 27Q44 28 43 29Q42 30 43 32Q43 33 43 35Q44 36 46 36Q47 37 50 37ZM73 47Q73 48 73 48Q73 48 73 48Q73 48 73 47Q73 47 73 47ZM27 47Q27 46 27 46Q28 46 28 46Q28 46 26 47Q26 47 27 47ZM73 47Q73 47 73 47Q72 46 72 46Q72 46 72 46Q73 46 73 47ZM27 48Q27 47 27 47Q26 47 26 47Q27 47 27 48Z","bb":[18.0,4.0,83.2,96.0]},"9":{"d":"M34 96Q31 96 29 95Q26 95 24 92Q23 90 22 84Q22 78 24 76Q25 73 28 73Q31 72 34 72Q39 72 43 71Q47 69 50 67Q53 65 54 62Q55 61 55 59Q54 60 53 60Q51 60 49 60Q41 60 34 57Q27 53 22 47Q18 41 17 34Q17 25 21 19Q24 12 31 8Q38 4 47 4Q57 4 64 8Q72 13 76 21Q81 29 81 41Q82 51 80 59Q78 68 74 75Q70 81 64 86Q58 91 51 93Q43 96 34 96ZM48 39Q51 39 53 39Q55 38 56 36Q57 35 57 33Q57 31 56 29Q55 28 53 27Q51 26 48 26Q45 26 44 27Q42 28 41 29Q40 30 41 33Q41 35 42 36Q43 38 44 38Q46 39 48 39Z","bb":[17.0,4.0,81.3,96.0]},"+":{"d":"M50 96Q42 96 38 93Q35 91 34 87Q34 83 34 79V66H19Q16 66 12 66Q9 65 6 62Q4 58 4 50Q4 42 6 38Q9 35 13 34Q17 33 21 33H34V20Q34 16 34 13Q35 9 39 6Q42 4 50 4Q58 4 62 6Q65 9 66 13Q67 16 67 20V33H80Q84 33 87 34Q91 35 94 38Q96 42 96 50Q96 58 94 62Q91 65 88 66Q84 66 81 66H67V80Q67 84 66 87Q65 91 62 94Q58 96 50 96Z","bb":[4.0,4.0,96.0,96.0]},"-":{"d":"M18 65Q15 65 12 65Q9 64 6 61Q4 57 4 50Q4 42 6 39Q9 36 12 35Q15 35 18 35H82Q85 35 88 35Q92 36 94 39Q96 42 96 50Q96 58 94 61Q92 64 88 65Q85 65 82 65Z","bb":[4.0,35.0,96.0,65.0]},"×":{"d":"M74 50 89 66Q94 70 95 73Q97 77 95 81Q94 85 89 89Q85 94 81 95Q78 97 74 95Q70 94 66 89L50 73L34 89Q30 94 26 95Q22 97 19 95Q15 94 11 89Q6 85 5 81Q3 77 5 73Q7 70 11 66L26 50L10 34Q6 30 5 26Q3 22 5 19Q6 15 11 11Q15 6 19 5Q23 4 26 5Q30 6 34 11L50 26L66 11Q70 6 74 5Q77 4 81 5Q85 6 89 11Q94 15 95 19Q97 22 95 26Q94 30 90 34Z","bb":[4.0,4.5,96.0,96.0]},"÷":{"d":"M25 63Q23 63 20 62Q17 62 15 59Q13 56 13 50Q13 43 15 41Q17 38 20 38Q23 37 26 37H74Q77 37 80 38Q83 38 85 41Q87 44 87 50Q87 56 85 59Q83 62 80 62Q77 63 74 63ZM50 96Q42 96 39 93Q35 90 35 82Q35 74 39 70Q42 67 50 67Q58 67 61 70Q64 74 64 82Q64 90 61 93Q58 96 50 96ZM50 33Q42 33 39 30Q35 26 35 19Q35 10 39 7Q42 4 50 4Q58 4 61 7Q64 10 64 19Q64 26 61 30Q58 33 50 33Z","bb":[13.0,4.0,87.0,96.0]},".":{"d":"M50 96Q25 96 14 86Q4 76 4 51Q4 33 9 23Q13 13 23 9Q33 4 50 4Q76 4 86 14Q96 25 96 50Q96 67 92 77Q87 87 77 92Q67 96 50 96Z","bb":[4.1,4.0,96.0,96.0]},"k":{"d":"M74 75Q79 79 79 83Q79 86 75 91Q71 94 69 95Q67 97 64 95Q62 94 59 92L43 77V84Q43 87 43 89Q42 92 40 94Q38 95 32 95Q27 95 24 94Q22 92 22 89Q21 87 21 84V15Q21 12 22 10Q22 7 24 6Q27 4 32 4Q38 4 40 6Q42 7 43 10Q43 13 43 15V49L54 39Q57 36 60 35Q62 34 65 35Q67 36 70 39Q75 44 75 48Q74 51 70 55L60 64Z","bb":[21.0,4.0,79.0,96.0]}};
+
+function hexA(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+function towerColor(v){
+  if(v<=4)return '#7DF9FF';
+  if(v<=16)return '#FFD866';
+  if(v<=64)return '#B48CFF';
+  if(v<=256)return '#7ED491';
+  if(v<=1024)return '#FF9E64';
+  if(v<=4096)return '#FF6FA5';
+  return '#FFF6D8';
+}
 const P2D={};
 function path2d(ch){if(!P2D[ch])P2D[ch]=new Path2D(G[ch].d);return P2D[ch];}
 function drawNum(ctx,text,cx,cy,size,color,glow){
@@ -152,9 +163,9 @@ function battleBase(o={}){
   s+=`<path d="M ${bx} ${by-26} A 26 26 ${frac>0.5?1:0} 1 ${ex} ${ey}" fill="none" stroke="${hp<=3?'#FF5A4E':'#7DF9FF'}" stroke-width="4" stroke-linecap="round" ${hp<=3?'class="pp"':''}/>`;
   s+=T(bx,by,String(hp),18,hp<=3?'#FF5A4E':'#7DF9FF','middle',700);
   if(!o.noTowers){
-    s+=digit('16',150,230,44,'#FFF6D8',{float:'f1'});
-    s+=digit('8',250,415,34,'#FFF6D8',{float:'f2'});
-    s+=digit('2',120,430,26,'#FFF6D8',{float:'f1'});
+    s+=digit('16',150,230,44,towerColor(16),{float:'f1'});
+    s+=digit('8',250,415,34,towerColor(8),{float:'f2'});
+    s+=digit('2',120,430,26,towerColor(2),{float:'f1'});
   }
   if(!o.noEnemies){
     s+=digit('4',80,130,22,'#FF4D42',{lean:-6,float:'f2'});
@@ -369,7 +380,6 @@ d.innerHTML=`<div class="phone" id="homePhone">
 <path d="M757 448 777 571 359 560 318 631 403 771 484 723 443 656 831 666 878 613 851 433ZM28 481 238 765 314 709 193 546 251 543 224 -37 129 -34 154 493 104 425ZM406 36 562 98 524 483 618 491 659 71 629 23 441 -52ZM251 146 416 380 492 326 327 93ZM677 298 757 348 892 130 811 80Z" fill="#FFD866" transform="translate(163.69987849331713,182.46172539489672) scale(0.06804374240583232,-0.06804374240583232)" filter="url(#logoG)"/></g></g>
 <g transform="translate(0,-28)"><g class="lgc" style="animation-delay:0.7s">
 <path d="M390 7 361 690 406 740 822 753 870 695 791 366 740 330 494 351 501 446 707 428 762 656 457 646 460 581 694 602 702 508 464 486 482 76 586 115 620 26 454 -35ZM61 231 223 383 219 475 180 516 114 451 47 518 115 586 46 661 115 726 183 653 276 746 344 678 248 583 301 527 314 497 330 145 319 112 197 -32 125 30 234 158 229 258 126 162ZM551 228 620 295 701 211 812 288 867 211 767 142 874 32 806 -34Z" fill="#FFF6D8" transform="translate(237.30964467005077,183.51269035532994) scale(0.07106598984771574,-0.07106598984771574)" filter="url(#logoG)"/></g></g>
-<text x="195" y="216" font-size="10" fill="#5A6B8F" text-anchor="middle" dominant-baseline="middle" font-weight="400">数 字 活 过 来 的 塔 防</text>
 ${T(195,700,'左右滑动 / 点侧卡切换 · 点中央卡开战',11,'#3A4A6B')}
 <circle cx="60" cy="750" r="18" fill="#0B1026" stroke="#2A5F9E" stroke-width="1.5"/><path d="M53 750 h5 l6 -5 v10 l-6 -5 h-5 z" fill="#7DB8E8"/>
 <circle cx="330" cy="750" r="18" fill="#0B1026" stroke="#2A5F9E" stroke-width="1.5"/><path d="M324 746 a6 6 0 1 1 0 7 M330 741 v5" stroke="#7DB8E8" stroke-width="2" fill="none" stroke-linecap="round"/>
@@ -379,7 +389,7 @@ ${T(195,700,'左右滑动 / 点侧卡切换 · 点中央卡开战',11,'#3A4A6B')
 <div style="position:absolute;left:120px;top:560px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(180,77,255,.3),rgba(180,77,255,0) 70%);filter:blur(10px)"></div>
 <div class="coverflow" id="cf"></div>
 <div class="dots" id="dots"><i></i><i class="on"></i><i></i></div>
-</div><h2>01 · 首页（堆叠卡片·可交互）</h2><p>玻璃=上磨砂下透+液态流动：卡内三团彩色液滴缓慢漂移变形（青/金/紫，blur26）+边缘渐变流动动画（6s循环），无呼吸脉冲。标题无下划线。标题=圆润OFL字形SVG拟人（双眼+错相弹跳）。卡面=第N关+路线+大数字+最佳记录+锁定态。</p>`;
+</div><h2>01 · 首页（堆叠卡片·可交互）</h2><p>玻璃=上磨砂下透+液态流动：卡内三团彩色液滴缓慢漂移变形（青/金/紫，blur26）+边缘渐变流动动画（6s循环），无呼吸脉冲。标题无下划线。标题=圆润OFL字形SVG三字错相弹跳（无眼睛，视觉v4）。卡面=第N关+路线+大数字+最佳记录+锁定态。</p>`;
 place(d);
 const cf=d.querySelector('#cf'),dots=d.querySelector('#dots').children;
 const states=['done','cur','lock'];
@@ -426,7 +436,7 @@ ph.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;if
 // 03 live battle canvas
 {
 const d=document.createElement('div');d.className='screen';d.id='s3';
-d.innerHTML=`<div class="phone"><canvas></canvas></div><h2>03 · 战斗（实时物理演算）</h2><p>自动战斗：霓虹彗星拖尾弹道（弧形采样光尾+发光头部）→命中飘"−扣血数字"（暴击金色大字，敌人身上无×2标记）→碎片物理炸开+冲击波+震屏。圆滑S路径/右上⏸/两钮/充能亮度态全在。</p>`;
+d.innerHTML=`<div class="phone"><canvas></canvas></div><h2>03 · 战斗（实时物理演算）</h2><p>自动战斗：塔按数值分档彩色（2-4青/8-16金/32-64紫/128-256绿/512-1024橙/2048-4096粉/8192+白热）满屏彩色；弹道由大变小（26→12px）继承塔色；塔活但不跳（光晕呼吸+微倾，无位移bob）；命中飘−扣血+碎片继承塔色炸开。敌仍红（阵营可读V3）。</p>`;
 place(d);
 makeBattle(d.querySelector('canvas'));
 }
@@ -448,10 +458,10 @@ function makeBattle(canvas){
   function trace(){ctx.beginPath();ctx.moveTo(SEGS[0].p[0][0],SEGS[0].p[0][1]);for(const s of SEGS){if(s.t==='L')ctx.lineTo(s.p[1][0],s.p[1][1]);else ctx.quadraticCurveTo(s.p[1][0],s.p[1][1],s.p[2][0],s.p[2][1]);}}
   function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
   let shards=[],sparks=[],floats=[],rings=[],shake=0,shakeT=0;
-  function hit(x,y,dmg,crit){
+  function hit(x,y,dmg,crit,shardColor){
     rings.push({x,y,r:6,vr:crit?260:180,a:1,w:crit?4:2.5});rings.push({x,y,r:2,vr:crit?180:120,a:0.7,w:1.5});
     for(let i=0;i<(crit?14:9);i++){const a=Math.random()*6.28,sp=(crit?260:180)*(0.5+Math.random());
-      shards.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-120,rot:Math.random()*6.28,vrot:(Math.random()-0.5)*12,s:(crit?7:5)+Math.random()*6,a:1,ground:y+40+Math.random()*50,b:0});}
+      shards.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-120,rot:Math.random()*6.28,vrot:(Math.random()-0.5)*12,s:(crit?7:5)+Math.random()*6,a:1,ground:y+40+Math.random()*50,b:0,color:shardColor});}
     for(let i=0;i<(crit?20:12);i++){const a=Math.random()*6.28,sp=(crit?340:240)*(0.4+Math.random());
       sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-80,a:1,r:1+Math.random()*2.2,c:crit?'#FFD866':'#BFF4FF'});}
     floats.push({x:x+(Math.random()-0.5)*16,y:y-14,vy:-70,text:'−'+dmg,size:crit?30:20,a:1.4,c:crit?'#FFD866':'#FFF6D8',crit,t:0});
@@ -491,9 +501,12 @@ function makeBattle(canvas){
       if(tw.cd<=0){const tgt=enemies.filter(e=>Math.hypot(e.x-tw.x,e.y-tw.y)<170).sort((a,b)=>b.t-a.t)[0];
         if(tgt){const crit=Math.random()<0.12;shots.push({x:tw.x,y:tw.y-14,tx:tgt,t:0,dur:0.28,v:tw.v,crit,arc:60+Math.random()*40});tw.cd=1/1.1;tw.lean=-6;}}
       tw.lean=(tw.lean||0)*Math.pow(0.01,dt);
-      const bob=Math.sin(time*2+tw.x)*4;
-      ctx.save();ctx.translate(tw.x,tw.y+bob);ctx.rotate((tw.lean||0)*Math.PI/180);
-      drawNum(ctx,String(tw.v),0,0,tw.v>=16?40:(tw.v>=8?32:24),'#FFF6D8','#FFD866');ctx.restore();
+      // tower alive but NOT jumping — no positional bob; glow breath + micro tilt
+      const breath=0.7+0.3*(0.5+0.5*Math.sin(time*2.86+tw.x));
+      const tilt=Math.sin(time*2.03+tw.x)*1.2;
+      ctx.save();ctx.translate(tw.x,tw.y);ctx.rotate(((tw.lean||0)+tilt)*Math.PI/180);
+      ctx.globalAlpha=breath;
+      drawNum(ctx,String(tw.v),0,0,tw.v>=16?40:(tw.v>=8?32:24),towerColor(tw.v),towerColor(tw.v));ctx.restore();
     }
     for(const s of shots){
       s.t+=dt/s.dur;const u=Math.min(1,s.t);
@@ -505,21 +518,23 @@ function makeBattle(canvas){
       for(let i=1;i<s.trail.length;i++){
         const f=i/s.trail.length;
         ctx.globalAlpha=f*0.85;
-        ctx.strokeStyle=s.crit?'#FFD866':'#7DF9FF';
-        ctx.shadowColor=s.crit?'#FFD866':'#7DF9FF';ctx.shadowBlur=8*f;
+        const tc=s.crit?'#FFD866':towerColor(s.v);
+        ctx.strokeStyle=tc;
+        ctx.shadowColor=tc;ctx.shadowBlur=8*f;
         ctx.lineWidth=1+4*f;
         ctx.beginPath();ctx.moveTo(s.trail[i-1][0],s.trail[i-1][1]);ctx.lineTo(s.trail[i][0],s.trail[i][1]);ctx.stroke();
       }
       ctx.restore();
       // glowing head halo
       ctx.save();const hg=ctx.createRadialGradient(x,y,0,x,y,16);
-      hg.addColorStop(0,'rgba(255,255,255,.9)');hg.addColorStop(0.4,s.crit?'rgba(255,216,102,.5)':'rgba(125,249,255,.45)');hg.addColorStop(1,'rgba(125,249,255,0)');
+      hg.addColorStop(0,'rgba(255,255,255,.9)');hg.addColorStop(0.4,s.crit?'rgba(255,216,102,.5)':hexA(towerColor(s.v),.45));hg.addColorStop(1,hexA(towerColor(s.v),0));
       ctx.fillStyle=hg;ctx.beginPath();ctx.arc(x,y,16,0,6.29);ctx.fill();ctx.restore();
-      drawNum(ctx,String(s.v),x,y,14,'#FFF6D8',s.crit?'#FFD866':'#7DF9FF');
+      const sz=26+(12-26)*u;
+      drawNum(ctx,String(s.v),x,y,sz,towerColor(s.v),s.crit?'#FFD866':towerColor(s.v));
       if(s.t>=1&&!s.done){s.done=true;const e=s.tx;
-        if(enemies.includes(e)){e.hp+=s.v*(s.crit?2:1);hit(e.x,e.y,s.v*(s.crit?2:1),s.crit);
+        if(enemies.includes(e)){e.hp+=s.v*(s.crit?2:1);hit(e.x,e.y,s.v*(s.crit?2:1),s.crit,towerColor(s.v));
           if(e.hp>=e.v){enemies=enemies.filter(x=>x!==e);floats.push({x:e.x,y:e.y-30,vy:-34,text:'+'+e.v,size:13,a:0.9,c:'#7ED491',t:0});}}
-        else hit(x,y,s.v,s.crit);}
+        else hit(x,y,s.v,s.crit,towerColor(s.v));}
     }
     shots=shots.filter(s=>!s.done);
     for(const e of enemies){const bob=Math.sin(time*3+e.t*20)*3;
@@ -538,7 +553,7 @@ function makeBattle(canvas){
     rings=rings.filter(r=>r.a>0);
     for(const r of rings){ctx.save();ctx.globalAlpha=Math.max(0,r.a);ctx.strokeStyle='#7DF9FF';ctx.lineWidth=r.w;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,6.29);ctx.stroke();ctx.restore();}
     for(const s of shards){ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,s.a));ctx.translate(s.x,s.y);ctx.rotate(s.rot);
-      ctx.fillStyle='#FF5A4E';ctx.shadowColor='#FF5A4E';ctx.shadowBlur=6;
+      ctx.fillStyle=s.color||'#FF5A4E';ctx.shadowColor=s.color||'#FF5A4E';ctx.shadowBlur=6;
       ctx.beginPath();ctx.moveTo(-s.s/2,s.s/2);ctx.lineTo(s.s/2,s.s/3);ctx.lineTo(0,-s.s/2);ctx.closePath();ctx.fill();ctx.restore();}
     for(const s of sparks){ctx.save();ctx.globalAlpha=Math.max(0,s.a);ctx.fillStyle=s.c;ctx.shadowColor=s.c;ctx.shadowBlur=5;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.29);ctx.fill();ctx.restore();}
     for(const f of floats){const pop=f.t<0.15?0.6+f.t/0.15*0.5:(f.t<0.3?1.1-(f.t-0.15)/0.15*0.1:1);
