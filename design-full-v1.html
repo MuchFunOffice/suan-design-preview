@@ -57,10 +57,10 @@ svg text{font-family:system-ui,"PingFang SC",sans-serif}
 </style>
 </head>
 <body>
-<h1>《算你狠》完整设计稿 v2.0 · 霓虹世界观</h1>
+<h1>《算你狠》完整设计稿 v2.1 · 霓虹世界观</h1>
 <div class="sub">设计要点：霓虹粒子/无四肢/无网格/圆滑S路径/大关制3关/首页堆叠卡片保留第N关标签/暂停右上/按钮区两钮/告警光效非蒙版/画面文字极少/打击物理特效）。<b>战斗屏为 Canvas 实时物理演算</b>，首页卡片可滑可点。</div>
 <div class="toc">屏索引：
-<a href="#s1">01 首页</a><a href="#s2">02 加载</a><a href="#s3">03 战斗·实时</a><a href="#s4">04 拖拽落位</a><a href="#s5">05 长按丢弃</a><a href="#s6">06 强化告警</a><a href="#s7">07 濒危告警</a><a href="#s8">08 持符登场</a><a href="#s9">09 塔被啃毁</a><a href="#s10">10 暂停</a><a href="#s11">11 失败结算</a><a href="#s12">12 胜利结算</a><a href="#s13">13 废墟选卡</a><a href="#s14">14 帽后救济</a><a href="#s15">15 新手引导</a><a href="#s16">16 充能尽📺态</a><a href="#s17">17 无限成长大数字</a>
+<a href="#s1">01 首页</a><a href="#s2">02 加载</a><a href="#s3">03 战斗·实时</a><a href="#s4">04 拖拽落位</a><a href="#s5">05 长按丢弃</a><a href="#s6">06 强化告警</a><a href="#s7">07 濒危告警</a><a href="#s8">08 持符登场</a><a href="#s9">09 塔被啃毁</a><a href="#s10">10 暂停</a><a href="#s11">11 失败结算</a><a href="#s12">12 胜利结算</a><a href="#s13">13 废墟选卡</a><a href="#s14">14 帽后救济</a><a href="#s15">15 新手引导</a><a href="#s16">16 充能尽📺态</a><a href="#s17">17 无限成长大数字</a><a href="#s18">18 相邻防重叠</a>
 </div>
 <div id="screens"></div>
 <div class="note">
@@ -357,10 +357,29 @@ return s;})()
 +(()=>{let s='';for(let i=0;i<4;i++){const x=28+i*86;s+=R(x,604,78,64,12,'#0E1B33','#1E3A5F',1.2);}return s;})()
 +T(195,720,'字号帽84px · 宽帽2.2格 · ≥6位缩写 · 弹体独立帽',10,'#3A4A6B'));
 
+// 18 neighbor-aware anti-overlap
+add('s18','18 · 相邻大塔防重叠','高值塔相邻格重叠读不清。律：独塔保持大字号（158帽）；切比雪夫≤1邻（正交+对角）按欧氏距帽=中心距-2（正交70/对角99.8）取最小——压扁≥0.55否则缩写（字号×0.35，clamp到帽）；k/M/B/T量级字母（1.02k非e3）。底排1024/2048/4096/8192缩写小字不重叠；点按浮全值。独塔保留大字号，相邻让位保可读。',
+bg(42)+T(24,28,'第 3 关',13,'#5A6B8F','start',600)
++`<path d="${SD}" stroke="#0E1B33" stroke-width="56" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${SD}" stroke="#123055" stroke-width="50" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
++(()=>{let s='';
+// bottom row four adjacent big towers, abbrev small, no overlap
+const vals=[1024,2048,4096,8192];const abbr=['1.02k','2.05k','4.10k','8.19k'];
+vals.forEach((v,i)=>{const x=51+i*72;
+  s+=digit(abbr[i],x,470,13,towerColor(v),{});
+  s+=T(x,498,String(v),8,'#5A6B8F');});
+s+=T(195,530,'相邻占格 → 宽帽70px → 缩写小字（点按浮全值）',10,'#7DF9FF');
+// solo big tower above keeps big
+s+=digit('4096',150,230,62,towerColor(4096),{});
+s+=T(150,282,'独塔保持大就大（158帽）',10,'#5A6B8F');
+return s;})()
++R(16,594,358,84,16,'#0B1026','#2A5F9E',1.5)
++(()=>{let s='';for(let i=0;i<4;i++){const x=28+i*86;s+=R(x,604,78,64,12,'#0E1B33','#1E3A5F',1.2);}return s;})()
++T(195,720,'独塔158 / 正交邻70 / 对角邻99.8 / squeeze≥0.55否则缩写×0.35',10,'#3A4A6B'));
+
 // render static screens
 const host=document.getElementById('screens');
 function rowWrap(){const r=document.createElement('div');r.className='row';host.appendChild(r);return r;}
-const order=['s1','s3','s2','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13','s14','s15','s16','s17'];
+const order=['s1','s3','s2','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13','s14','s15','s16','s17','s18'];
 const slots={};
 order.forEach((id,i)=>{const r=Math.floor(i/2);let row=host.children[r];if(!row){row=rowWrap();}
   const ph=document.createElement('div');ph.className='screen';ph.dataset.slot=id;row.appendChild(ph);slots[id]=ph;});
