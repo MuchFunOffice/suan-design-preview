@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>算你狠 · 交互设计稿 v2.2</title>
+<title>算你狠 · 交互设计稿 v2.3</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0a0c14;color:#eee;font-family:system-ui,"PingFang SC",sans-serif;padding:24px 16px}
@@ -80,32 +80,33 @@ body.focus-view {margin:0;padding:0;background:#080c16}
 .home-logo {grid-row:2;width:min(48cqw,23cqh);overflow:visible;transform:rotate(-4deg);filter:drop-shadow(0 2.5px 0 #4f3827) drop-shadow(0 0 6px #e7c78021)}
 .home-logo .letter {transform-box:fill-box;transform-origin:center;animation:title-settle .75s cubic-bezier(.22,.7,.2,1) both}
 @keyframes title-settle {0%{transform:translateY(4px) rotate(2deg)}45%{transform:translateY(-2px) rotate(-1deg)}100%{transform:none}}
-.star-near {animation:star-drift 18s ease-in-out infinite alternate}
-@keyframes star-drift {to{transform:translate(3px,-9px)}}
+.number-field {animation:field-drift var(--period) ease-in-out infinite alternate}
+.field-far {--period:31s;--dx:2px;--dy:-3px;opacity:.27}
+.field-mid {--period:23s;--dx:-4px;--dy:6px;opacity:.42}
+.field-near {--period:17s;--dx:6px;--dy:-9px;opacity:.48;filter:blur(.7px)}
+@keyframes field-drift {to{transform:translate(var(--dx),var(--dy))}}
 .deck {
   grid-row:4;position:relative;align-self:center;width:100%;
   --card-width:min(68cqw,35.8cqh,310px);
   height:calc(var(--card-width)*1.41);
-  perspective:900px;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  perspective:calc(var(--card-width)*var(--eye));perspective-origin:50% 48%;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;
 }
+.deck-space {position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
 .level-card {
-  --offset:0px;--tilt:0deg;--yaw:0deg;--lift:0px;--scale:1;
   appearance:none;position:absolute;left:50%;top:0;width:var(--card-width);height:100%;
   margin-left:calc(var(--card-width)*-.5);border:0;border-radius:8.6% / 6.1%;
   padding:0;font:inherit;color:#eef6ff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:transparent;transform-style:preserve-3d;backface-visibility:hidden;pointer-events:auto;
+}
+
+.card-face {
+  position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   overflow:hidden;isolation:isolate;background:linear-gradient(153deg,#1d3a4bdf 0%,#182944d9 35%,#151c32a8 55%,#101b2963 76%,#12203958);
   box-shadow:0 16px 26px -16px #02030a,inset 0 0 0 1px #91b7cb48;
-  transform:translateX(calc(var(--offset) + var(--drag,0px))) translateY(var(--lift)) rotateZ(var(--tilt)) rotateY(var(--yaw)) scale(var(--scale));
-  transition:transform .34s cubic-bezier(.17,.78,.22,1),filter .28s;
+  filter:brightness(var(--light,1));
 }
-.level-card[data-side="left"],.level-card[data-side="right"] {
-  --scale:.85;--lift:6%;filter:brightness(.69);z-index:1;
-}
-.level-card[data-side="left"] {--offset:calc(var(--card-width)*-.67);--tilt:-9deg;--yaw:14deg;mask-image:linear-gradient(90deg,black 54%,transparent 80%)}
-.level-card[data-side="right"] {--offset:calc(var(--card-width)*.67);--tilt:9deg;--yaw:-14deg;mask-image:linear-gradient(270deg,black 54%,transparent 80%)}
-.level-card[data-side="center"] {z-index:2}
-.deck.dragging .level-card {transition:none}
-.level-card::after {
+.card-face::after {
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.2px;
   background:linear-gradient(145deg,#d7ffff 0%,#75bfc3 13%,#a6b9e17a 29%,#506a9a55 46%,#c69ad1 69%,#6489ad6b 85%,#acd1de);
   mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
@@ -146,24 +147,20 @@ body.focus-view {margin:0;padding:0;background:#080c16}
 .sr {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .level-card.lock-feedback::after {background:#dcecff}
+  .level-card.lock-feedback .card-face::after {background:#dcecff}
 }
-.level-card:not([data-side="center"]) .card-info,.level-card:not([data-side="center"]) .card-state {opacity:0}
-.side-status {display:none}
-.level-card:not([data-side="center"]) .side-status {display:block}
+.card-info {opacity:var(--info,1)}
 @media(max-height:600px) {
   .focus-view .home-stage {grid-template-rows:minmax(14px,.6fr) auto minmax(8px,.4fr) auto minmax(2px,.15fr) 44px minmax(59px,1fr)}
   .focus-view .home-actions {margin-top:0}
 }
 
-.level-card[data-side="right"] .side-status {transform:translateX(-16px)}
-.level-card[data-side="left"] .side-status {transform:translateX(16px)}
 @keyframes tower-tilt {0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
 .tower-idle{animation:tower-tilt 3.1s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 </style>
 </head>
 <body>
-<h1>《算你狠》交互设计稿 v2.2</h1>
+<h1>《算你狠》交互设计稿 v2.3</h1>
 <div class="sub">18 屏 · 选关、战斗与结算　<a class="preview-link" href="?view=home">打开手机选关预览</a></div>
 <div class="toc">屏索引：
 <a href="#s1">01 首页</a><a href="#s2">02 加载</a><a href="#s3">03 战斗·实时</a><a href="#s4">04 拖拽落位</a><a href="#s5">05 长按丢弃</a><a href="#s6">06 强化告警</a><a href="#s7">07 濒危告警</a><a href="#s8">08 持符登场</a><a href="#s9">09 塔被啃毁</a><a href="#s10">10 暂停</a><a href="#s11">11 失败结算</a><a href="#s12">12 胜利结算</a><a href="#s13">13 废墟选卡</a><a href="#s14">14 帽后救济</a><a href="#s15">15 新手引导</a><a href="#s16">16 充能耗尽</a><a href="#s17">17 无限成长大数字</a><a href="#s18">18 相邻大数字（排版候选）</a>
@@ -496,26 +493,62 @@ const clockIcon = '<circle r="5" fill="none" stroke="currentColor" stroke-width=
 function wordmark() {
   return `<svg class="home-logo" viewBox="87 124 215 70" role="img" aria-label="算你狠">${logoPaths.map((path,i)=>`<g class="letter" style="animation-delay:${i*.085}s">${path}</g>`).join('')}</svg>`;
 }
-const maps = [
-  {route:'M26 20H164Q177 20 177 32Q177 43 164 43H116Q103 43 103 54Q103 65 116 65H164Q177 65 177 78V88', end:[177,88],tower:[68,49]},
-  {route:'M26 20H161Q176 20 176 33V41Q176 55 161 55H59Q45 55 45 70V86',end:[45,86],tower:[115,36]},
-  {route:'M26 20H139Q154 20 154 35Q154 49 139 49H70Q55 49 55 64Q55 79 70 79H183',end:[183,79],tower:[105,63]},
+function homeDigits(value, cx, cy, size) {
+  const metrics=glyphMetrics(String(value),size), gap=size*.08;
+  const width=metrics.reduce((sum,m)=>sum+m.w,0)+gap*(metrics.length-1);
+  let x=cx-width/2;
+  return metrics.map(m=>{
+    const path=`<path d="${G[m.c].d}" transform="translate(${x-m.b[0]*m.sc} ${cy-size/2+m.dy-m.b[1]*m.sc}) scale(${m.sc})"/>`;
+    x+=m.w+gap;
+    return path;
+  }).join('');
+}
+function numberField() {
+  const layers=[
+    ['far', [[4,79,45,11,-11],[2,262,38,12,12],[8,307,182,10,-7],[16,27,288,14,9],[2,336,568,11,14],[4,57,661,10,-8],[8,217,754,13,12]]],
+    ['mid', [[2,54,147,35,-16],[4,351,219,26,12],[8,58,585,23,9],[16,337,738,37,-11]]],
+    ['near',[[8,364,65,95,16],[4,22,746,99,-15]]]
+  ];
+  const fields=layers.map(([depth,items])=>`<g class="number-field field-${depth}">${items.map(([n,x,y,size,tilt])=>
+    `<g transform="translate(${x} ${y}) rotate(${tilt})" fill="url(#field-${depth})">${homeDigits(n,0,0,size)}</g>`).join('')}</g>`).join('');
+  return `<svg class="home-floor" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true"><defs>
+    <linearGradient id="field-far" x2=".4" y2="1"><stop stop-color="#7394ab"/><stop offset="1" stop-color="#4b6084"/></linearGradient>
+    <linearGradient id="field-mid" x2=".35" y2="1"><stop stop-color="#6b9daa"/><stop offset=".55" stop-color="#42718d"/><stop offset="1" stop-color="#26334f"/></linearGradient>
+    <linearGradient id="field-near" x2=".8" y2="1"><stop stop-color="#587b97"/><stop offset=".5" stop-color="#2c4966"/><stop offset="1" stop-color="#161f3c" stop-opacity=".3"/></linearGradient>
+    <radialGradient id="field-haze"><stop stop-color="#28516a" stop-opacity=".46"/><stop offset="1" stop-color="#21344f" stop-opacity="0"/></radialGradient>
+    </defs><ellipse cx="29" cy="124" rx="156" ry="165" fill="url(#field-haze)"/><ellipse cx="371" cy="667" rx="135" ry="191" fill="url(#field-haze)"/>
+    ${stars(19,38)}${fields}</svg>`;
+}
+const maps=[
+  {turns:[[0,0],[0,4],[1,4],[1,2],[2,2],[2,4],[3,4]], towers:[[1,1],[2,1]], arrows:[[0,1,0],[1,3,180]]},
+  {turns:[[0,0],[0,4],[2,4],[2,1],[3,1]], arrows:[[0,2,0],[2,2,180]]},
+  {turns:[[0,0],[0,3],[1,3],[1,1],[3,1],[3,4]], arrows:[[0,1,0],[3,3,0]]}
 ];
 function miniature(index) {
-  const {route,end,tower}=maps[index];
-  const island='M9 0 57 -3 98 0 160 -3 194 1 206 14 201 34 206 47 201 72 196 93 179 101 142 98 117 104 84 99 49 100 22 92 9 75 13 58 4 42 9 28 3 14Z';
-  return `<g transform="translate(27 226) matrix(1.01 -.13 -.14 .78 6 12)" stroke-linejoin="round">
-    <path d="${island}" transform="translate(0 7)" fill="#142338" stroke="#4b718a" stroke-opacity=".65"/>
-    <path d="${island}" fill="url(#terrain-${index})" stroke="#80a6b7" stroke-opacity=".63" stroke-width="1.3"/>
-    <g fill="none" stroke="#a7ccdc" opacity=".18"><path d="m12 20 9 -12 34 -1 12 2m-52 69 14 9 34 2m119-79 12 6-2 13m-7 52-16 9-23-1"/></g>
-    <path d="${route}" fill="none" stroke="#122135" stroke-width="13" stroke-linecap="round" transform="translate(0 2)"/>
-    <path d="${route}" fill="none" stroke="#5a98af" stroke-width="9.5" stroke-linecap="round"/>
-    <path d="${route}" fill="none" stroke="#254e68" stroke-width="7.6" stroke-linecap="round"/>
-    <path d="${route}" fill="none" stroke="#bce7e4" stroke-width="1.3" stroke-dasharray="2 4" stroke-linecap="round"/>
-    <g transform="translate(26 20)"><ellipse rx="6" ry="7" fill="#241d40" stroke="#c799fc" stroke-width="1.6"/><ellipse rx="2.5" ry="3.2" fill="#cfb8ff"/></g>
-    <g transform="translate(${end})"><circle r="7" fill="#153c47" stroke="#9efff5" stroke-width="2"/><path d="m0-3 3 3-3 3-3-3z" fill="#c3ffef"/></g>
-    <ellipse cx="${tower[0]}" cy="${tower[1]+2}" rx="6" ry="2" fill="#081321"/>
-    ${digit('2',tower[0],tower[1]-4,11,'#a0f7f2')}
+  const map=maps[index], point=([r,c])=>[32+c*48,224+r*29];
+  const points=map.turns.map(point), entry=points[0], core=points.at(-1);
+  function inset(p,toward){
+    return p.map((n,axis)=>n+Math.sign(toward[axis]-n)*13);
+  }
+  let route=`M${entry}`;
+  for(let i=1;i<points.length-1;i++){
+    const p=points[i];
+    route+=` L${inset(p,points[i-1])} Q${p} ${inset(p,points[i+1])}`;
+  }
+  route+=` L${core}`;
+  const arrows=map.arrows.map(([r,c,angle])=>`<path d="m-2.8-3 3.8 3-3.8 3" transform="translate(${point([r,c])}) rotate(${angle})" fill="none" stroke="#ddf9f7" stroke-width="1.8"/>`).join('');
+  const towers=(map.towers||[]).map(cell=>{
+    const [x,y]=point(cell);
+    return `<g transform="translate(${x} ${y})"><ellipse cy="6" rx="9" ry="2.2" fill="#568e9c" opacity=".42"/><g fill="#b6f7ec">${homeDigits(2,0,-1,13)}</g></g>`;
+  }).join('');
+  return `<g class="miniature" stroke-linecap="round" stroke-linejoin="round">
+    <path d="${route}" fill="none" stroke="#061322" stroke-width="17"/>
+    <path d="${route}" fill="none" stroke="${index?'#658393':'#78a7b8'}" stroke-width="13"/>
+    <path d="${route}" fill="none" stroke="${index?'#314a60':'#35647b'}" stroke-width="10"/>
+    ${arrows}${towers}
+    <g transform="translate(${entry})"><ellipse rx="11" ry="12" fill="#b44dff" opacity=".18"/><ellipse rx="6.2" ry="9" fill="#251737" stroke="#c78cff" stroke-width="2.8"/><ellipse rx="2.5" ry="5.1" fill="#dfacff"/></g>
+    <g transform="translate(${core})"><circle r="12" fill="#65eeef" opacity=".13"/><circle r="8.7" fill="#123340" stroke="#91fcf3" stroke-width="2.8"/><circle r="3.4" fill="#b9fff1"/></g>
+    ${index?'':`<g font-size="10.5" font-weight="650"><text x="32" y="206" text-anchor="middle" fill="#dfb9fa">入口</text><text x="208" y="315" text-anchor="end" fill="#a4e8e5">核心</text></g>`}
   </g>`;
 }
 function cardArt(level,index) {
@@ -523,26 +556,24 @@ function cardArt(level,index) {
   const glyph=G[String(number)],b=glyph.bb,scale=118/(b[3]-b[1]);
   const transform=`translate(${128-(b[0]+b[2])*scale/2} ${136-(b[1]+b[3])*scale/2}) scale(${scale})`;
   const palette=state==='ready'?['#fff4c9','#ffe08a','#ecaa50','#895b2c']:state==='coming'?['#dcecfa','#8eb9d3','#6590ac','#39526f']:['#abc0db','#738ba8','#566b87','#34455e'];
-  const sideStatus=state==='coming'?'<text class="side-status" x="128" y="326" text-anchor="middle" fill="#cbdce8" font-size="13"><tspan x="128">关2</tspan><tspan x="128" dy="15">开发中</tspan></text>':'';
-  const status=state==='coming'?'<text x="128" y="325" text-anchor="middle" class="card-state">关2开发中</text>':state==='locked'?`<g transform="translate(128 318)" color="#adbed6">${lockIcon}</g>`:'';
-  return `<span class="glass-flow"><i></i><i></i><i></i></span><span class="glass-frost"></span>
+  const status=state==='coming'?'<text x="128" y="344" text-anchor="middle" class="card-state">关2开发中</text>':state==='locked'?`<g transform="translate(128 338)" color="#adbed6">${lockIcon}</g>`:'';
+  return `<span class="card-face"><span class="glass-flow"><i></i><i></i><i></i></span><span class="glass-frost"></span>
    <svg class="card-art" viewBox="0 0 256 361" aria-hidden="true">
     <defs>
       <linearGradient id="num-${index}" x2=".36" y2="1"><stop stop-color="${palette[0]}"/><stop offset=".50" stop-color="${palette[1]}"/><stop offset="1" stop-color="${palette[2]}"/></linearGradient>
-      <linearGradient id="terrain-${index}" x2=".26" y2="1"><stop stop-color="#527589"/><stop offset=".44" stop-color="#324e66"/><stop offset="1" stop-color="#24374d"/></linearGradient>
     </defs>
     <g class="card-info"><text x="24" y="38" fill="#e9f2fb" font-size="16" font-weight="750">第${number}关</text>
     ${best?`<g color="#bfd4e1" transform="translate(160 32)">${clockIcon}</g><text x="229" y="36" fill="#c6dbe5" text-anchor="end" font-size="12">最佳 ${best}</text>`:''}
     </g><g transform="${transform}" style="filter:drop-shadow(0 2px 6px ${state==='ready'?'#ecbd5328':'#52667b1a'})"><path d="${glyph.d}" transform="translate(0 3.7)" fill="${palette[3]}"/><path d="${glyph.d}" fill="url(#num-${index})" stroke="${palette[0]}" stroke-width=".8" stroke-linejoin="round"/></g>
-    ${miniature(index)}${status}${sideStatus}
-   </svg>`;
+    ${miniature(index)}${status}
+   </svg></span>`;
 }
 const homeScreen=document.createElement('div');
 homeScreen.className='screen';homeScreen.id='s1';
 homeScreen.innerHTML=`<div class="phone home" id="homePhone">
-  <svg class="home-floor" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true">${stars(19,53)}<g class="star-near">${stars(73,13)}<circle cx="105" cy="550" r="1.5" fill="#83c9df" opacity=".6"/><circle cx="296" cy="520" r="1.1" fill="#c6adc8" opacity=".6"/><circle cx="348" cy="196" r="1.3" fill="#aadfe6" opacity=".55"/></g></svg>
+  ${numberField()}
   <div class="home-stage">${wordmark()}
-    <div class="deck" role="group" aria-label="选关卡片"></div>
+    <div class="deck" role="group" aria-label="选关卡片"><div class="deck-space"></div></div>
     <nav class="deck-nav" aria-label="切换关卡"><button class="nav-arrow prev" aria-label="上一张关卡卡片">${arrow(-1)}</button><span class="markers" aria-hidden="true"><i></i><i></i><i></i></span><button class="nav-arrow next" aria-label="下一张关卡卡片">${arrow(1)}</button></nav>
     <div class="home-actions"><button class="start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.7q0-1 1-.5l9 5q1.4.8 0 1.6l-9 5q-1 .5-1-.5z" fill="currentColor"/></svg>开始战斗</button></div>
     <span class="sr" aria-live="polite"></span>
@@ -557,21 +588,76 @@ const cards=levels.map((level,i)=>{
   const card=document.createElement('button');
   card.className='level-card';card.type='button';card.dataset.state=level.state;
   card.setAttribute('aria-label',`第${level.number}关，${statusText[level.state]}`);
-  card.innerHTML=cardArt(level,i);deck.appendChild(card);return card;
+  card.innerHTML=cardArt(level,i);deck.firstElementChild.appendChild(card);return card;
 });
-let selected=0;
+let selected=0, position=0, target=0, velocity=0, frame=0, lastFrame=0;
 let feedbackTimer,loadTimer;
-function selectLevel(index) {
-  selected=(index+levels.length)%levels.length;
+const wrap=n=>((n%levels.length)+levels.length)%levels.length;
+const eyeDistance=2.5; // Camera distance in card widths.
+deck.style.setProperty('--eye',eyeDistance);
+function deckPose(i) {
+  const d=wrap(i-position+1.5)-1.5, distance=Math.abs(d);
+  const x=.96*Math.sin(.96*d)+Math.sign(d)*2.4*Math.max(0,distance-1)**2;
+  const bend=1-Math.cos(1.38*d);
+  const z=-.70*bend, y=.045*bend;
+  const yaw=-Math.max(-76,Math.min(76,d*63));
+  const angle=yaw*Math.PI/180, sin=Math.sin(angle), cos=Math.cos(angle);
+  const project=u=>eyeDistance*(x+u*cos)/(eyeDistance-z+u*sin);
+  return {d,distance,x,y,z,yaw,sin,cos,left:project(-.5),right:project(.5)};
+}
+function visibleStrip(p,poses) {
+  const toLocal=s=>(s*(eyeDistance-p.z)-eyeDistance*p.x)/(eyeDistance*p.cos-s*p.sin);
+  let left=0,right=0;
+  for(const front of poses){
+    if(front.distance>=p.distance || front.right<=p.left || front.left>=p.right)continue;
+    if(front.x<p.x)left=Math.max(left,toLocal(front.right)+.5);
+    else right=Math.max(right,.5-toLocal(front.left));
+  }
+  return left||right?`inset(0 ${Math.min(1,right)*100}% 0 ${Math.min(1,left)*100}%)`:'none';
+}
+function drawDeck() {
+  const poses=cards.map((_,i)=>deckPose(i));
   cards.forEach((card,i)=>{
-    const right=i===(selected+1)%levels.length;
-    card.dataset.side=i===selected?'center':right?'right':'left';
+    const {x,y,z,yaw,distance,d}=poses[i];
+    card.style.transform=`translate3d(calc(var(--card-width) * ${x}), ${y*100}%, calc(var(--card-width) * ${z})) rotateY(${yaw}deg)`;
+    card.firstElementChild.style.clipPath=visibleStrip(poses[i],poses);
+    card.style.setProperty('--light',1-.32*Math.min(1,distance));
+    card.style.setProperty('--info',Math.max(0,1-distance*1.35));
+    card.dataset.side=distance<.5?'center':d<0?'left':'right';
+  });
+}
+function updateSelection() {
+  selected=wrap(target);
+  cards.forEach((card,i)=>{
     card.classList.remove('lock-feedback');
     card.setAttribute('aria-pressed',String(i===selected));
     markers[i].classList.toggle('selected',i===selected);
   });
   start.hidden=levels[selected].state!=='ready';
   homeScreen.querySelector('.sr').textContent=cards[selected].getAttribute('aria-label');
+}
+function stopSnap() {
+  cancelAnimationFrame(frame);
+  frame=0;lastFrame=0;
+}
+function settle(now) {
+  const dt=Math.min((now-lastFrame)/1000,.065), rate=26;
+  lastFrame=now;
+  const error=position-target, coupling=velocity+rate*error, decay=Math.exp(-rate*dt);
+  position=target+(error+coupling*dt)*decay;
+  velocity=(velocity-rate*coupling*dt)*decay;
+  if(Math.abs(position-target)<.0008 && Math.abs(velocity)<.025){
+    position=target;velocity=0;frame=0;
+  }else frame=requestAnimationFrame(settle);
+  drawDeck();
+}
+function selectLevel(next,releaseSpeed=0) {
+  target=next;updateSelection();stopSnap();
+  velocity=releaseSpeed;
+  if(reducedMotion.matches || (position===target && !velocity)){
+    position=target;velocity=0;drawDeck();return;
+  }
+  lastFrame=performance.now();frame=requestAnimationFrame(settle);
 }
 function showScene(scene) {
   document.body.classList.add('focus-view');
@@ -601,24 +687,45 @@ deck.addEventListener('pointerdown',e=>{
   gesture={id:e.pointerId,x:e.clientX,y:e.clientY,dragging:false};
   ignoreClick=false;
 });
+function movePosition(dx,time){
+  const distance=Math.max(-1.15,Math.min(1.15,-dx/gesture.travel));
+  const value=gesture.origin+distance;
+  const dt=(time-gesture.time)/1000;
+  if(dt>0)gesture.speed=Math.max(-5,Math.min(5,(value-gesture.value)/dt));
+  gesture.value=value;gesture.time=time;
+  if(!reducedMotion.matches){position=value;drawDeck();}
+}
 deck.addEventListener('pointermove',e=>{
   if(!gesture||gesture.id!==e.pointerId)return;
   const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
   if(!gesture.dragging){
-    if(Math.abs(dy)>10 && Math.abs(dy)>Math.abs(dx)){gesture=null;return;}
-    if(Math.abs(dx)<8 || Math.abs(dx)<Math.abs(dy))return;
-    gesture.dragging=true;deck.setPointerCapture(e.pointerId);deck.classList.add('dragging');
+    if(Math.abs(dy)>8 && Math.abs(dy)>Math.abs(dx)){gesture=null;ignoreClick=true;return;}
+    if(Math.abs(dx)<7 || Math.abs(dx)<Math.abs(dy))return;
+    stopSnap();
+    Object.assign(gesture,{dragging:true,origin:position,anchor:target,travel:cards[0].offsetWidth*.80,value:position,time:e.timeStamp,speed:0});
+    deck.setPointerCapture(e.pointerId);
   }
-  if(!reducedMotion.matches)deck.style.setProperty('--drag',Math.max(-42,Math.min(42,dx*.34))+'px');
+  movePosition(dx,e.timeStamp);
 });
 function endDrag(e,cancel=false) {
   if(!gesture||e.pointerId!==gesture.id)return;
-  const dx=e.clientX-gesture.x;
   if(gesture.dragging){
     ignoreClick=true;
-    if(!cancel&&Math.abs(dx)>=32)selectLevel(selected-Math.sign(dx));
+    const dx=e.clientX-gesture.x;
+    let next=gesture.anchor, release=0;
+    if(!cancel){
+      release=e.timeStamp-gesture.time<80?gesture.speed:0;
+      movePosition(dx,e.timeStamp);
+      if(Math.abs(dx)>=32){
+        const direction=-Math.sign(dx);
+        next=direction>0?Math.min(gesture.anchor+1,Math.ceil(gesture.value-.015)):
+                         Math.max(gesture.anchor-1,Math.floor(gesture.value+.015));
+      }
+    }
+    const delta=next-position;
+    selectLevel(next,Math.sign(delta)===Math.sign(release)?Math.sign(delta)*Math.min(Math.abs(release),Math.abs(delta)*26):0);
   }
-  gesture=null;deck.classList.remove('dragging');deck.style.removeProperty('--drag');
+  gesture=null;
   if(deck.hasPointerCapture(e.pointerId))deck.releasePointerCapture(e.pointerId);
 }
 deck.addEventListener('pointerup',e=>endDrag(e));
@@ -628,15 +735,18 @@ deck.addEventListener('click',e=>{
   if(ignoreClick && e.detail!==0){ignoreClick=false;return;}
   const i=cards.indexOf(e.target.closest('.level-card'));
   if(i<0)return;
-  if(i===selected)playPreview();else selectLevel(i);
+  if(i===selected){
+    if(!frame)playPreview();
+  }else selectLevel(target+(wrap(i-selected)===1?1:-1));
 });
-homeScreen.querySelector('.prev').onclick=()=>selectLevel(selected-1);
-homeScreen.querySelector('.next').onclick=()=>selectLevel(selected+1);
+homeScreen.querySelector('.prev').onclick=()=>selectLevel(target-1);
+homeScreen.querySelector('.next').onclick=()=>selectLevel(target+1);
 homeScreen.addEventListener('keydown',e=>{
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
-  e.preventDefault();selectLevel(selected+(e.key==='ArrowLeft'?-1:1));cards[selected].focus({preventScroll:true});
+  e.preventDefault();selectLevel(target+(e.key==='ArrowLeft'?-1:1));cards[selected].focus({preventScroll:true});
 });
-start.onclick=playPreview;
+reducedMotion.addEventListener('change',()=>selectLevel(target));
+start.onclick=()=>{if(!gesture&&!frame)playPreview();};
 selectLevel(0);
 if(edgeReview)showScene('battle');else if(phonePreview)showScene('home');
 {
